@@ -27,20 +27,17 @@ jobs:
           set -euo pipefail
           mapfile -t groups < <(
             find . -mindepth 1 -maxdepth 1 -type d \
-              ! -name '.git' ! -name '.github' \
+              ! -name '.git' ! -name '.github' ! -name '_template' \
               -print | sort
           )
           rule_dirs=()
           for dir in "${groups[@]}"; do
-            if find "$dir" -type f -name '*.yml' | grep -q .; then
+            if find "$dir" -type f \( -name '*.yml' -o -name '*.yaml' \) | grep -q .; then
               rule_dirs+=("$dir")
             fi
           done
           if [ "${#rule_dirs[@]}" -eq 0 ]; then
-            echo "No Sigma rule folders found"
-            exit 1
+            echo "No detection group rules to check"
+            exit 0
           fi
-          # Fail on parse and condition errors. Current rules still carry the
-          # historical attack.defense-evasion tag, so validation issues are
-          # reported without failing the job.
           sigma check --fail-on-error "${rule_dirs[@]}"

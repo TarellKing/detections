@@ -1,15 +1,9 @@
 # detections
 
-Sigma rules grouped by attack. This is the companion detections repo for [detection-research](https://tarellking.github.io/detection-research/).
+Companion detections repo for [detection-research](https://tarellking.github.io/detection-research/).
 
-Each folder is one detection group. The folder name is the same slug the site uses in a writeup's `detectionGroup` field, so the research site can link to `https://github.com/TarellKing/detections/tree/main/<group-name>`. Each folder holds the group's Sigma rules (`*.yml`) and a `README.md` that is the detection report.
+Layout is one folder per detection group at the repo root, for example `<group-name>/`. Each group folder holds that group's Sigma rules (`*.yml`) and a `README.md` that is the full detection report. The research site links to `https://github.com/TarellKing/detections/tree/main/<group-name>`.
 
-Rules stay experimental until they have been checked against live lab telemetry. Untested work is marked untested.
+This repo is an empty shell for now. Copy [`_template/`](_template/) when adding a group. Keep new rules experimental until they have been checked against live telemetry, and mark anything untested as untested.
 
-## Groups
-
-| Group | Report |
-| --- | --- |
-| [1password-nov-2026](1password-nov-2026/) | Stolen GitHub CLI OAuth token, private repository cloning, and unreviewed release tags |
-
-Research notes and writeups live on the [research site](https://tarellking.github.io/detection-research/). Source for that site: [TarellKing/detection-research](https://github.com/TarellKing/detection-research).
+Research notes live on the [research site](https://tarellking.github.io/detection-research/).
