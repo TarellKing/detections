@@ -1,0 +1,43 @@
+title: GitHub Workflow Run Started From a Release Ref by an Unapproved Actor
+id: c1e6a086-7577-4fdc-934c-e2aeec12e4e8
+related:
+  - id: 2f7a9c14-6d80-4e3b-b1a5-9c4e8d7f0b26
+    type: obsolete
+status: experimental
+description: >
+  Detects a push-triggered workflow run whose head ref matches a release naming
+  pattern and whose actor is not approved release automation. In the 1Password
+  November 2026 incident, a threat actor pushed the tag
+  release/2026.11.19.dump-git on an unreviewed commit and the pipeline deployed
+  it. This version replaces a rule that needed the tag name on git.push events.
+  GitHub does not document that field for git.push. It does document
+  head_branch and event for workflow runs. Confirm in a test organization that
+  head_branch holds the tag name for a tag push. Replace the placeholder actor
+  before use. The rule cannot tell whether the commit was reviewed.
+references:
+  - https://1password.com/blog/security-incident-technical-analysis-nov-2026
+  - https://1password.com/blog/security-incident-root-cause-remediation-nov-2026
+  - https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization
+author: Tarell King
+date: 2026-12-23
+tags:
+  - attack.execution
+  - attack.t1072
+  - attack.t1677
+logsource:
+  product: github
+  service: audit
+detection:
+  selection:
+    action: workflows.created_workflow_run
+    event: push
+    head_branch|startswith:
+      - 'release/'
+      - 'refs/tags/release/'
+  filter_release_automation:
+    actor: 'REPLACE_WITH_RELEASE_AUTOMATION_ACTOR'
+  condition: selection and not filter_release_automation
+falsepositives:
+  - Maintainers who cut an approved release or hotfix by hand
+  - Repositories that use release/ for long-lived branches as well as tags
+level: high
