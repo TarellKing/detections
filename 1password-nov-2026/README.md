@@ -2,8 +2,6 @@
 
 **Status:** experimental. Untested.
 
-Related research note: [1Password November 2026 writeup](https://tarellking.github.io/detection-research/writeups/1password-nov-2026-github-oauth/).
-
 ## What happened
 
 A fake recruiter got a 1Password developer to run a coding challenge on a personal computer. 1Password reports that the threat actor then used an established SSH connection to reach the developer's corporate Linux device and stole a GitHub CLI OAuth token.
