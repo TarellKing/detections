@@ -1,0 +1,27 @@
+# TEMPLATE ONLY. This file is a skeleton, not a detection.
+# Copy it into a real group folder, replace every placeholder, and assign a new UUID.
+# Do not deploy this file as-is.
+
+title: TEMPLATE - Short detection title
+id: 00000000-0000-4000-8000-000000000000
+status: experimental
+description: >
+  TEMPLATE. What the rule looks for, which public report or lab observation it
+  comes from, and what still needs validation. Replace this text before use.
+references:
+  - https://example.com/report
+author: Tarell King
+date: 2026-12-23
+tags:
+  - attack.collection
+  - attack.t1213.003
+logsource:
+  product: github
+  service: audit
+detection:
+  selection:
+    action: git.clone
+  condition: selection
+falsepositives:
+  - Legitimate administrative or developer activity
+level: medium
