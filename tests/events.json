@@ -8,6 +8,7 @@
       {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -D"},
       {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -De"},
       {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -p 2222"},
+      {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -E /tmp/test.log"},
       {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -f /tmp/test/sshd_config"}
     ],
     "no_match": [
@@ -17,6 +18,8 @@
       {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -tq"},
       {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -qt"},
       {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -tf /etc/ssh/sshd_config"},
+      {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -tf/etc/ssh/sshd_config"},
+      {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -V"},
       {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -D -R"},
       {"Image": "/usr/bin/ssh", "CommandLine": "ssh -D 1080 host"},
       {"Image": "/usr/bin/systemctl", "CommandLine": "systemctl status ssh"},
@@ -51,6 +54,7 @@
       {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -D"},
       {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -De"},
       {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -p 2222"},
+      {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -E /tmp/test.log"},
       {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -f /tmp/test/sshd_config"}
     ],
     "no_match": [
@@ -60,6 +64,8 @@
       {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -tq"},
       {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -qt"},
       {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -tf /etc/ssh/sshd_config"},
+      {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -tf/etc/ssh/sshd_config"},
+      {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -V"},
       {"Image": "/usr/sbin/sshd", "CommandLine": "/usr/sbin/sshd -D -R"},
       {"Image": "/usr/bin/ssh", "CommandLine": "ssh -D 1080 host"},
       {"Image": "/usr/sbin/systemsetup", "CommandLine": "systemsetup -setremotelogin off"},
