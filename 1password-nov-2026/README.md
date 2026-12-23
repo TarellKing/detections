@@ -37,6 +37,10 @@ IT scripts, approved bastions, servers, and build hosts can match. Rates have no
 - Limit the rules to workstations that should not accept SSH.
 - Add approved bastion addresses as a filter in the private IP rules.
 
+## Tested
+
+Each rule runs in CI against hand-written events that should and should not match. The events are in [`tests/events.json`](../tests/events.json). To run the check, install `sigma-cli` and run `python tests/run.py`.
+
 ## Untested
 
 - Field names and values on live EDR events, including which process owns an inbound SSH connection

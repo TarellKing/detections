@@ -41,3 +41,6 @@ jobs:
             exit 0
           fi
           sigma check --fail-on-error "${rule_dirs[@]}"
+
+      - name: Test rules against sample events
+        run: python tests/run.py
