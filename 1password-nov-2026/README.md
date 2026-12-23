@@ -1,6 +1,6 @@
 # 1Password November 2026 incident
 
-**Status:** experimental. Checked against sample events only, not live EDR telemetry.
+**Status:** experimental. Untested.
 
 Related research note: [1Password November 2026 writeup](https://tarellking.github.io/detection-research/writeups/1password-nov-2026-github-oauth/).
 
@@ -37,11 +37,10 @@ IT scripts, approved bastions, servers, and build hosts can match. Rates have no
 - Limit the rules to workstations that should not accept SSH.
 - Add approved bastion addresses as a filter in the private IP rules.
 
-## Tested
-
-Each rule runs in CI against hand-written events that should and should not match. The events are in [`tests/events.json`](../tests/events.json). To run the check, install `sigma-cli` and run `python tests/run.py`.
-
 ## Untested
 
+CI checks rule syntax only. [Issue 3](https://github.com/TarellKing/detections/issues/3) tracks detection tests.
+
+- Whether each rule matches real activity
 - Field names and values on live EDR events, including which process owns an inbound SSH connection
 - Remote Login turned on in System Settings, which the macOS listener rule does not cover. The osquery `sharing_preferences` table has a `remote_login` column that can check for it.
